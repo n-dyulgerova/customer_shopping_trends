@@ -1,58 +1,53 @@
+
 # Customer Shopping Trends Analysis
-SQL + Power BI Portfolio Project
 
-## Business Problem
+This project uses SQL and Power BI to analyse customer shopping trends and explore a practical retail question: **what products to stock, where to stock them, and when to stock them**.
 
-Retail stores struggle with three inventory challenges: stocking too little (lost sales), too much (dead stock, tied-up cash), or the wrong products at the wrong time (poor customer satisfaction).
+The analysis looks at purchasing behaviour, product performance, seasonality, location and customer segments. The results are presented in an interactive Power BI report.
 
-### Core question: What should the store stock, where, and when — to maximize sales and minimize dead stock?
+## Goal
+
+Use transactional shopping data to identify sales patterns and provide information that can support product and inventory decisions.
+
+## Data
+
+The project is based on the [Customer Shopping Trends dataset](https://www.kaggle.com/datasets/iamsouravbanerjee/customer-shopping-trends-dataset).
+
+The dataset contains customer and transaction information, including product categories, purchase amounts, locations, seasons and customer characteristics.
+
+## Analysis
+
+The analysis was carried out in MySQL and Power BI.
+
+The SQL work was used to explore the data and answer questions related to:
+- Best-performing products and product categories
+- Purchasing patterns across seasons
+- Sales performance by location
+- Customer segments and shopping behaviour
+
+The results were then used to build an interactive Power BI report, bringing the main findings together in one place.
+
+## Dashboard
+
+The Power BI report includes views of product performance, seasonal trends, customer segments and location-based sales. Interactive filters allow the results to be explored from different perspectives.
+
+[Power BI Report (PDF)](https://github.com/n-dyulgerova/customer_shopping_trends/blob/main/Power%20BI%20Report%20Customer%20Shopping%20Trends.pdf)
+
+## Results
+
+The project turns the transaction data into a practical inventory decision framework, helping answer three questions:
+
+- What products should be prioritised?
+- Where are the strongest sales opportunities?
+- When do seasonal patterns affect demand?
+
+The analysis connects customer shopping behaviour with product and location performance to support better stocking decisions.
 
 ## Tools
-MySQL (data cleaning, transformation, EDA) · Power BI (dashboards) · DAX (KPIs)
 
-## Approach
-* Loaded raw transactional data into MySQL and removed rows with missing values across all key fields
-* Explored order volume, ratings, and revenue by category, item, gender, age group, and location
-* Used window functions (ROW_NUMBER() OVER PARTITION BY) to rank top items within each category and season
-* Segmented customers into New / Returning / Loyal based on purchase history and compared total spend by segment
-* Built four Power BI dashboards on top of the cleaned data: Executive Summary, Product & Inventory, Seasonal Demand, Location Insights
+MySQL, Power BI
 
-## Key Insights
-* Clothing is the top category by order volume (1,737 orders), with Blouse and Pants tied as the top items (171 orders each).
-* Jeans had the fewest orders of any item (124) — the weakest performer and the highest dead-stock risk in the catalog.
-* Gloves carry the highest average rating (3.86), ahead of Sandals (3.84) and Boots (3.81) — strong candidates for restocking priority despite moderate order volume.
-* Seasonal leaders differ by season: Sunglasses peak in Winter, Sweaters in Spring, Pants in Summer, and Jackets in Fall — inventory should shift ahead of each transition.
-* Texas has the highest average review rating (3.91), while West Virginia has the lowest (3.58) — revenue is evenly spread across states (no single state exceeds ~2.5% of total), so the gap is a service/experience signal rather than a demand one.
-* Loyal customers (10+ previous purchases, 3,116 of ~3,900 customers) account for $185.5K of the $233K total revenue — by far the largest segment. Their top purchase is Blouse, followed by Jewelry and Shirt.
+## Project Files
 
-## Notes & Assumptions
-Revenue figures are in USD.<br/>
-Customer segments: New (1 previous purchase), Returning (2–10), Loyal (10+).<br/>
-"Dead-stock risk" is approximated by lowest order count per item — the dataset does not include actual inventory or stock-turnover data.
-
-## Dashboards
-
-### Executive Summary — Total revenue, orders, average rating, unique customers, top categories, revenue trend
-
-![Executive Summary](images/executive-summary.png)
-
-### Product & Inventory — Top/lowest sellers, revenue by category, ratings vs. orders, dead-stock indicators
-
-![Product & Inventory Dashboard](images/product-insights.png)
-
-
-### Seasonal Demand - Top products and categories by season, restock timing
-
-![Seasonal Demand Dashboard](images/seasonality.png)
-
-
-### Location Insights — Revenue by state, satisfaction by location, inventory priority by region
-
-![Location Insights Dashboard](images/location-insights_cut.png)
-
-
-## Recommendations
-* Stock more: top-selling, high-rated products and categories with consistent demand
-* Stock less: low-rated, slow-moving items at risk of becoming dead stock
-* Timing: build seasonal inventory ahead of identified peak periods
-* Location: weight allocation toward top-revenue regions; investigate low-rated ones
+- [SQL Analysis](customer_shopping_trends.sql)
+- [Power BI Report](Power%20BI%20Report%20Customer%20Shopping%20Trends.pdf)
